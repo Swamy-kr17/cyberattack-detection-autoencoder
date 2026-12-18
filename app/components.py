@@ -26,6 +26,12 @@ COLOR_HIGH = "#f97316"
 COLOR_DANGER = "#ef4444"
 
 
+def _render_html(markup: str) -> None:
+    """Render HTML cleanly in Streamlit without CommonMark blank-line/indent breaks."""
+    compact = "".join(line.strip() for line in markup.splitlines() if line.strip())
+    st.markdown(compact, unsafe_allow_html=True)
+
+
 def _supports_param(fn: Any, param_name: str) -> bool:
     """Return True if a Streamlit callable accepts the given keyword parameter."""
     try:
@@ -130,6 +136,7 @@ def _apply_soc_plotly_layout(
 ) -> go.Figure:
     """Apply consistent dark-navy SOC typography, gridlines, and hover styling."""
     fig.update_layout(
+        autosize=True,
         height=height,
         paper_bgcolor=PAPER_BG,
         plot_bgcolor=PLOT_BG,
@@ -138,7 +145,7 @@ def _apply_soc_plotly_layout(
             color=TEXT_PRIMARY,
             size=12,
         ),
-        margin=margin or dict(l=16, r=18, t=28, b=36),
+        margin=margin or dict(l=16, r=18, t=34, b=36),
         showlegend=show_legend,
         legend=dict(
             orientation="h",
@@ -162,6 +169,7 @@ def _apply_soc_plotly_layout(
         gridcolor=GRID_COLOR,
         zerolinecolor=GRID_COLOR,
         linecolor="#1e2d4a",
+        automargin=True,
     )
     fig.update_yaxes(
         title_text=y_title,
@@ -170,21 +178,21 @@ def _apply_soc_plotly_layout(
         gridcolor=GRID_COLOR,
         zerolinecolor=GRID_COLOR,
         linecolor="#1e2d4a",
+        automargin=True,
     )
     return fig
 
 
 def render_sidebar_brand() -> None:
     """Render branded SOC Control Plane header in the sidebar."""
-    st.markdown(
+    _render_html(
         """
         <div class="soc-sidebar-brand">
             <div class="soc-sidebar-brand-kicker">SOC Control Plane</div>
             <div class="soc-sidebar-brand-title">Deep Autoencoder IDS</div>
             <div class="soc-sidebar-brand-sub">UNSW-NB15 Offline Anomaly Telemetry</div>
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
@@ -195,7 +203,7 @@ def render_sidebar_threshold_card(
     scope_label: str,
 ) -> None:
     """Render the active threshold readout card in the sidebar."""
-    st.markdown(
+    _render_html(
         f"""
         <div class="soc-threshold-panel">
             <div class="soc-threshold-label">Active Threshold (MSE)</div>
@@ -206,8 +214,7 @@ def render_sidebar_threshold_card(
                 <strong>Scope:</strong> {html.escape(scope_label)}
             </div>
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
@@ -217,11 +224,11 @@ def render_header_banner(
     active_threshold_value: float,
 ) -> None:
     """Render the executive SOC dashboard header banner."""
-    st.markdown(
+    _render_html(
         f"""
         <div class="soc-banner">
             <div class="soc-banner-top">
-                <div>
+                <div class="soc-banner-copy">
                     <div class="soc-banner-kicker">
                         <span class="soc-status-dot"></span>
                         SECURITY OPERATIONS CENTER &bull; OFFLINE FLOW ANALYZER
@@ -238,33 +245,62 @@ def render_header_banner(
                 </div>
             </div>
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
 def render_section_header(kicker: str, title: str, subtitle: str | None = None) -> None:
     """Render a consistent SOC section header with optional subtitle."""
     sub_html = f'<p class="soc-section-sub">{html.escape(subtitle)}</p>' if subtitle else ""
-    st.markdown(
+    _render_html(
         f"""
         <div class="soc-section-header">
-            <div>
+            <div class="soc-section-header-inner">
                 <div class="soc-section-kicker">{html.escape(kicker)}</div>
                 <h2 class="soc-section-title">{html.escape(title)}</h2>
                 {sub_html}
             </div>
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
 def render_panel_title(title: str) -> None:
     """Render a compact chart/table panel heading."""
-    st.markdown(
-        f'<div class="soc-panel-title"><span class="soc-panel-dot"></span>{html.escape(title)}</div>',
-        unsafe_allow_html=True,
+    _render_html(
+        f'<div class="soc-panel-title"><span class="soc-panel-dot"></span>{html.escape(title)}</div>'
+    )
+
+
+def build_metric_card_html(
+    label: str,
+    value: str,
+    subtitle: str | None = None,
+    tone: str = "info",
+    badge: str | None = None,
+) -> str:
+    """Build single-line, CommonMark-safe HTML for a styled SOC KPI card."""
+    valid_tones = {"info", "indigo", "success", "warning", "danger", "neutral"}
+    tone_cls = f"soc-card-{tone if tone in valid_tones else 'info'}"
+    badge_html = (
+        f'<span class="soc-card-badge">{html.escape(badge)}</span>'
+        if badge
+        else ""
+    )
+    sub_html = (
+        f'<div class="soc-card-sub">{html.escape(subtitle)}</div>'
+        if subtitle
+        else '<div class="soc-card-sub soc-card-sub-empty">&nbsp;</div>'
+    )
+    return (
+        f'<div class="soc-card {tone_cls}">'
+        f'<div class="soc-card-top">'
+        f'<div class="soc-card-label">{html.escape(label)}</div>'
+        f"{badge_html}"
+        f"</div>"
+        f'<div class="soc-card-value">{html.escape(value)}</div>'
+        f"{sub_html}"
+        f"</div>"
     )
 
 
@@ -280,30 +316,40 @@ def render_metric_card(
     Backward-compatible with the original two-argument signature
     `render_metric_card(label, value)`.
     """
-    valid_tones = {"info", "indigo", "success", "warning", "danger", "neutral"}
-    tone_cls = f"soc-card-{tone if tone in valid_tones else 'info'}"
-    badge_html = (
-        f'<span class="soc-card-badge">{html.escape(badge)}</span>' if badge else ""
-    )
-    sub_html = f'<div class="soc-card-sub">{html.escape(subtitle)}</div>' if subtitle else ""
     st.markdown(
-        f"""
-        <div class="soc-card {tone_cls}">
-            <div class="soc-card-top">
-                <div class="soc-card-label">{html.escape(label)}</div>
-                {badge_html}
-            </div>
-            <div class="soc-card-value">{html.escape(value)}</div>
-            {sub_html}
-        </div>
-        """,
+        build_metric_card_html(
+            label=label,
+            value=value,
+            subtitle=subtitle,
+            tone=tone,
+            badge=badge,
+        ),
+        unsafe_allow_html=True,
+    )
+
+
+def render_kpi_grid(cards: list[dict[str, Any]], columns: int = 4) -> None:
+    """Render a responsive CSS Grid row of equal-width, equal-height KPI cards."""
+    col_count = max(1, min(int(columns), 5))
+    cards_html = "".join(
+        build_metric_card_html(
+            label=str(card["label"]),
+            value=str(card["value"]),
+            subtitle=card.get("subtitle"),
+            tone=str(card.get("tone", "info")),
+            badge=card.get("badge"),
+        )
+        for card in cards
+    )
+    st.markdown(
+        f'<div class="soc-kpi-grid soc-kpi-grid-{col_count}">{cards_html}</div>',
         unsafe_allow_html=True,
     )
 
 
 def render_operational_disclaimer() -> None:
     """Render the operational scope and anomaly-score interpretation callout."""
-    st.markdown(
+    _render_html(
         """
         <div class="soc-disclaimer">
             <strong>Scope &amp; Operational Interpretation:</strong><br/>
@@ -312,8 +358,7 @@ def render_operational_disclaimer() -> None:
             &bull; <strong>Anomaly Score Disclaimer:</strong> A <em>Potential Anomaly</em> flag indicates statistical
             deviation from learned normal traffic, not confirmed malicious intent. Rare legitimate protocols or bursty flows can trigger alerts and require analyst triage.
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
@@ -339,7 +384,7 @@ def render_architecture_diagram(history: dict[str, Any]) -> None:
         if idx < len(layers) - 1:
             nodes_html_parts.append('<span class="soc-arch-arrow">&rarr;</span>')
 
-    st.markdown(
+    _render_html(
         f"""
         <div class="soc-arch-card">
             <div class="soc-arch-flow">{"".join(nodes_html_parts)}</div>
@@ -362,8 +407,7 @@ def render_architecture_diagram(history: dict[str, Any]) -> None:
                 </div>
             </div>
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
@@ -377,10 +421,10 @@ def render_verdict_banner(
     """Render a severity-coded verdict banner for single-record inspection."""
     severity = classify_anomaly_severity(score, threshold, verdict)
     ratio = score / max(threshold, 1e-12)
-    st.markdown(
+    _render_html(
         f"""
         <div class="soc-verdict {severity['css_class']}">
-            <div>
+            <div class="soc-verdict-copy">
                 <div class="soc-verdict-title">
                     Record #{record_idx}: {html.escape(verdict)} &mdash; {html.escape(severity['summary'])}
                 </div>
@@ -392,18 +436,19 @@ def render_verdict_banner(
             </div>
             <span class="soc-severity-badge">{html.escape(severity['level'])}</span>
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
     return severity
 
 
 def render_framed_plot(path: Path, missing_msg: str, caption: str | None = None) -> None:
-    """Render a saved PNG artifact inside a styled SOC container."""
+    """Render a saved PNG artifact inside a native bordered Streamlit container."""
     if path.is_file():
-        st.markdown('<div class="soc-plot-frame">', unsafe_allow_html=True)
-        safe_image(path, caption=caption)
-        st.markdown("</div>", unsafe_allow_html=True)
+        if _supports_param(st.container, "border"):
+            with st.container(border=True):
+                safe_image(path, caption=caption)
+        else:
+            safe_image(path, caption=caption)
     else:
         st.warning(missing_msg)
 

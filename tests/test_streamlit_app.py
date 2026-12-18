@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 from streamlit.testing.v1 import AppTest
 
+from app.components import build_metric_card_html
 from app.streamlit_app import (
     get_cached_artifacts,
     load_saved_reports,
@@ -18,11 +19,36 @@ from src.config import TEST_CSV_PATH
 class TestStreamlitDashboard(unittest.TestCase):
     """Verify dashboard startup, artifact loading, CSV scoring, and error handling."""
 
+    def test_metric_card_html_has_no_commonmark_breaks(self) -> None:
+        cases = [
+            build_metric_card_html("Processed Input Dim", "64 features", "From 42 raw attributes", "indigo"),
+            build_metric_card_html("Autoencoder Params", "9,820", "Best epoch 79 / 80", "info"),
+            build_metric_card_html("Accuracy", "0.8181", tone="info"),
+            build_metric_card_html("Hold-Out Test Set", "82,332", "52,829 unique", "info", badge="FROZEN"),
+        ]
+        for markup in cases:
+            self.assertNotIn("\n", markup)
+            self.assertEqual(markup.count("<div"), markup.count("</div>"))
+            self.assertEqual(markup.count("<span"), markup.count("</span>"))
+
     def test_app_startup_and_sample_scoring_via_apptest(self) -> None:
         at = AppTest.from_file("app/streamlit_app.py", default_timeout=60)
         at.run()
         self.assertFalse(at.exception, msg=f"App startup raised: {at.exception}")
         self.assertEqual(len(at.error), 0)
+
+        # Ensure no markdown block contains blank lines or leading indentation that triggers raw HTML text
+        html_blocks = [m.value for m in at.markdown if "<div" in m.value]
+        self.assertGreater(len(html_blocks), 0)
+        for block in html_blocks:
+            self.assertFalse(block.startswith(" "), msg=f"Leading space in HTML block: {block[:80]}")
+            self.assertNotIn("\n\n", block, msg=f"Blank line in HTML block: {block[:80]}")
+            self.assertEqual(block.count("<div"), block.count("</div>"))
+
+        overview_grids = [b for b in html_blocks if "Processed Input Dim" in b and "Autoencoder Params" in b]
+        self.assertEqual(len(overview_grids), 1)
+        self.assertIn("Train / Val Normal", overview_grids[0])
+        self.assertIn("Hold-Out Test Set", overview_grids[0])
 
         # Enable 25-row sample flows demo to exercise Sections 4 and 5 end-to-end
         at.checkbox(key="use_sample_flows").set_value(True).run()

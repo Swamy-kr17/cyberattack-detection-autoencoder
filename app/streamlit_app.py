@@ -29,7 +29,7 @@ from components import (  # noqa: E402
     render_architecture_diagram,
     render_framed_plot,
     render_header_banner,
-    render_metric_card,
+    render_kpi_grid,
     render_operational_disclaimer,
     render_panel_title,
     render_section_header,
@@ -166,37 +166,37 @@ def render_overview_section(
     render_operational_disclaimer()
 
     dup_summary = test_metrics["duplicate_and_overlap_summary"]
-    col1, col2, col3, col4 = st.columns(4)
-    with col1:
-        render_metric_card(
-            "Train / Val Normal",
-            "44,800 / 11,200",
-            subtitle="80% / 20% normal-only split",
-            tone="success",
-            badge="BASELINE",
-        )
-    with col2:
-        render_metric_card(
-            "Hold-Out Test Set",
-            f"{dup_summary['complete_test_rows']:,}",
-            subtitle=f"{dup_summary['dedup_non_overlap_test_rows']:,} dedup & non-overlapping",
-            tone="info",
-            badge="FROZEN",
-        )
-    with col3:
-        render_metric_card(
-            "Processed Input Dim",
-            f"{history['input_dim']} features",
-            subtitle="From 42 raw UNSW-NB15 attributes",
-            tone="indigo",
-        )
-    with col4:
-        render_metric_card(
-            "Autoencoder Params",
-            f"{history['architecture']['total_params']:,}",
-            subtitle=f"Best epoch {history['best_epoch']} / {history['epochs_completed']}",
-            tone="info",
-        )
+    render_kpi_grid(
+        [
+            {
+                "label": "Train / Val Normal",
+                "value": "44,800 / 11,200",
+                "subtitle": "80% / 20% normal-only split",
+                "tone": "success",
+                "badge": "BASELINE",
+            },
+            {
+                "label": "Hold-Out Test Set",
+                "value": f"{dup_summary['complete_test_rows']:,}",
+                "subtitle": f"{dup_summary['dedup_non_overlap_test_rows']:,} dedup & non-overlapping",
+                "tone": "info",
+                "badge": "FROZEN",
+            },
+            {
+                "label": "Processed Input Dim",
+                "value": f"{history['input_dim']} features",
+                "subtitle": "From 42 raw UNSW-NB15 attributes",
+                "tone": "indigo",
+            },
+            {
+                "label": "Autoencoder Params",
+                "value": f"{history['architecture']['total_params']:,}",
+                "subtitle": f"Best epoch {history['best_epoch']} / {history['epochs_completed']}",
+                "tone": "info",
+            },
+        ],
+        columns=4,
+    )
 
     left, right = st.columns([1.08, 1.12], gap="large")
     with left:
@@ -277,54 +277,53 @@ def render_performance_section(
         ),
     )
 
-    c1, c2, c3, c4, c5 = st.columns(5)
-    with c1:
-        render_metric_card("Accuracy", f"{t_metrics['accuracy']:.4f}", tone="info")
-    with c2:
-        render_metric_card("Precision", f"{t_metrics['precision']:.4f}", tone="indigo")
-    with c3:
-        render_metric_card("Recall", f"{t_metrics['recall']:.4f}", tone="success")
-    with c4:
-        render_metric_card("F1-Score", f"{t_metrics['f1']:.4f}", tone="info", badge="PRIMARY")
-    with c5:
-        render_metric_card(
-            "ROC-AUC / PR-AUC",
-            f"{scope_data['roc_auc']:.4f} / {scope_data['pr_auc']:.4f}",
-            subtitle="Threshold-independent",
-            tone="indigo",
-        )
+    render_kpi_grid(
+        [
+            {"label": "Accuracy", "value": f"{t_metrics['accuracy']:.4f}", "tone": "info"},
+            {"label": "Precision", "value": f"{t_metrics['precision']:.4f}", "tone": "indigo"},
+            {"label": "Recall", "value": f"{t_metrics['recall']:.4f}", "tone": "success"},
+            {"label": "F1-Score", "value": f"{t_metrics['f1']:.4f}", "tone": "info", "badge": "PRIMARY"},
+            {
+                "label": "ROC-AUC / PR-AUC",
+                "value": f"{scope_data['roc_auc']:.4f} / {scope_data['pr_auc']:.4f}",
+                "subtitle": "Threshold-independent",
+                "tone": "indigo",
+            },
+        ],
+        columns=5,
+    )
 
-    c6, c7, c8, c9 = st.columns(4)
-    with c6:
-        fpr_tone = "warning" if t_metrics["false_positive_rate"] >= 0.05 else "success"
-        render_metric_card(
-            "False Positive Rate",
-            f"{t_metrics['false_positive_rate']:.4f}",
-            subtitle="Normal flows flagged",
-            tone=fpr_tone,
-        )
-    with c7:
-        fnr_tone = "danger" if t_metrics["false_negative_rate"] >= 0.15 else "warning"
-        render_metric_card(
-            "False Negative Rate",
-            f"{t_metrics['false_negative_rate']:.4f}",
-            subtitle="Missed attack flows",
-            tone=fnr_tone,
-        )
-    with c8:
-        render_metric_card(
-            "True Positives / False Negatives",
-            f"{cm['tp']:,} / {cm['fn']:,}",
-            subtitle="Attack class outcomes",
-            tone="info",
-        )
-    with c9:
-        render_metric_card(
-            "True Negatives / False Positives",
-            f"{cm['tn']:,} / {cm['fp']:,}",
-            subtitle="Normal class outcomes",
-            tone="neutral",
-        )
+    fpr_tone = "warning" if t_metrics["false_positive_rate"] >= 0.05 else "success"
+    fnr_tone = "danger" if t_metrics["false_negative_rate"] >= 0.15 else "warning"
+    render_kpi_grid(
+        [
+            {
+                "label": "False Positive Rate",
+                "value": f"{t_metrics['false_positive_rate']:.4f}",
+                "subtitle": "Normal flows flagged",
+                "tone": fpr_tone,
+            },
+            {
+                "label": "False Negative Rate",
+                "value": f"{t_metrics['false_negative_rate']:.4f}",
+                "subtitle": "Missed attack flows",
+                "tone": fnr_tone,
+            },
+            {
+                "label": "True Positives / False Negatives",
+                "value": f"{cm['tp']:,} / {cm['fn']:,}",
+                "subtitle": "Attack class outcomes",
+                "tone": "info",
+            },
+            {
+                "label": "True Negatives / False Positives",
+                "value": f"{cm['tn']:,} / {cm['fp']:,}",
+                "subtitle": "Normal class outcomes",
+                "tone": "neutral",
+            },
+        ],
+        columns=4,
+    )
 
     comp_rows = []
     for name in ("percentile_95", "percentile_99", "f1_optimal"):
@@ -436,21 +435,23 @@ def render_attack_analysis_section(
         n_stats = scope_data["normal_error_stats"]
         a_stats = scope_data["attack_error_stats"]
 
-        s1, s2 = st.columns(2)
-        with s1:
-            render_metric_card(
-                "Normal Mean / P95 MSE",
-                f"{n_stats['mean']:.6f}",
-                subtitle=f"Median {n_stats['median']:.6f} • P95 {n_stats['p95']:.6f}",
-                tone="success",
-            )
-        with s2:
-            render_metric_card(
-                "Attack Mean / P95 MSE",
-                f"{a_stats['mean']:.6f}",
-                subtitle=f"Median {a_stats['median']:.6f} • P95 {a_stats['p95']:.6f}",
-                tone="danger",
-            )
+        render_kpi_grid(
+            [
+                {
+                    "label": "Normal Mean / P95 MSE",
+                    "value": f"{n_stats['mean']:.6f}",
+                    "subtitle": f"Median {n_stats['median']:.6f} • P95 {n_stats['p95']:.6f}",
+                    "tone": "success",
+                },
+                {
+                    "label": "Attack Mean / P95 MSE",
+                    "value": f"{a_stats['mean']:.6f}",
+                    "subtitle": f"Median {a_stats['median']:.6f} • P95 {a_stats['p95']:.6f}",
+                    "tone": "danger",
+                },
+            ],
+            columns=2,
+        )
 
         stats_fig = build_error_stats_comparison_chart(n_stats, a_stats)
         safe_plotly_chart(stats_fig, key="attack_err_stats_plotly")
@@ -546,32 +547,37 @@ def render_csv_upload_section(
     mean_err = float(np.mean(pred_result["reconstruction_errors"]))
     thr_val = float(pred_result["threshold_value"])
 
-    m1, m2, m3, m4 = st.columns(4)
-    with m1:
-        render_metric_card("Records Scored", f"{total_n:,}", subtitle="Validated flow records", tone="info")
-    with m2:
-        render_metric_card(
-            "Normal Flows",
-            f"{normal_n:,}",
-            subtitle=f"{(normal_n / total_n) * 100:.1f}% of batch",
-            tone="success",
-        )
-    with m3:
-        anom_tone = "danger" if anomaly_pct >= 25.0 else ("warning" if anomaly_n > 0 else "success")
-        render_metric_card(
-            "Potential Anomalies",
-            f"{anomaly_n:,} ({anomaly_pct:.1f}%)",
-            subtitle=f"Exceeding MSE {thr_val:.6f}",
-            tone=anom_tone,
-            badge="ALERT" if anomaly_n > 0 else "CLEAR",
-        )
-    with m4:
-        render_metric_card(
-            "Mean Anomaly MSE",
-            f"{mean_err:.6f}",
-            subtitle=f"Max MSE {float(np.max(pred_result['reconstruction_errors'])):.6f}",
-            tone="indigo",
-        )
+    anom_tone = "danger" if anomaly_pct >= 25.0 else ("warning" if anomaly_n > 0 else "success")
+    render_kpi_grid(
+        [
+            {
+                "label": "Records Scored",
+                "value": f"{total_n:,}",
+                "subtitle": "Validated flow records",
+                "tone": "info",
+            },
+            {
+                "label": "Normal Flows",
+                "value": f"{normal_n:,}",
+                "subtitle": f"{(normal_n / total_n) * 100:.1f}% of batch",
+                "tone": "success",
+            },
+            {
+                "label": "Potential Anomalies",
+                "value": f"{anomaly_n:,} ({anomaly_pct:.1f}%)",
+                "subtitle": f"Exceeding MSE {thr_val:.6f}",
+                "tone": anom_tone,
+                "badge": "ALERT" if anomaly_n > 0 else "CLEAR",
+            },
+            {
+                "label": "Mean Anomaly MSE",
+                "value": f"{mean_err:.6f}",
+                "subtitle": f"Max MSE {float(np.max(pred_result['reconstruction_errors'])):.6f}",
+                "tone": "indigo",
+            },
+        ],
+        columns=4,
+    )
 
     render_panel_title("Batch Reconstruction MSE vs. Active Threshold")
     batch_fig = build_batch_mse_chart(
@@ -707,29 +713,29 @@ def render_single_record_section() -> None:
         threshold_name=thr_name,
     )
 
-    k1, k2, k3, k4 = st.columns(4)
-    with k1:
-        render_metric_card("Reconstruction MSE", f"{score:.6f}", tone=severity["tone"])
-    with k2:
-        render_metric_card("Active Threshold", f"{thr:.6f}", subtitle=thr_name, tone="info")
-    with k3:
-        ratio = score / max(thr, 1e-12)
-        render_metric_card(
-            "Threshold Ratio",
-            f"{ratio:.2f}x",
-            subtitle=f"Severity: {severity['level']}",
-            tone=severity["tone"],
-        )
-    with k4:
-        proto_str = str(row["proto"]) if "proto" in row else "N/A"
-        service_str = str(row["service"]) if "service" in row else "N/A"
-        state_str = str(row["state"]) if "state" in row else "N/A"
-        render_metric_card(
-            "Flow Signature",
-            f"{proto_str.upper()} / {state_str}",
-            subtitle=f"Service: {service_str}",
-            tone="neutral",
-        )
+    ratio = score / max(thr, 1e-12)
+    proto_str = str(row["proto"]) if "proto" in row else "N/A"
+    service_str = str(row["service"]) if "service" in row else "N/A"
+    state_str = str(row["state"]) if "state" in row else "N/A"
+    render_kpi_grid(
+        [
+            {"label": "Reconstruction MSE", "value": f"{score:.6f}", "tone": severity["tone"]},
+            {"label": "Active Threshold", "value": f"{thr:.6f}", "subtitle": thr_name, "tone": "info"},
+            {
+                "label": "Threshold Ratio",
+                "value": f"{ratio:.2f}x",
+                "subtitle": f"Severity: {severity['level']}",
+                "tone": severity["tone"],
+            },
+            {
+                "label": "Flow Signature",
+                "value": f"{proto_str.upper()} / {state_str}",
+                "subtitle": f"Service: {service_str}",
+                "tone": "neutral",
+            },
+        ],
+        columns=4,
+    )
 
     row_feat_errs = feat_err_df.iloc[selected_idx].sort_values(ascending=False)
     top_k = row_feat_errs.head(12).reset_index()
@@ -795,13 +801,11 @@ def main() -> None:
             scope_label=SCOPE_LABELS[selected_scope],
         )
         st.markdown(
-            """
-            <div class="soc-sidebar-note">
-                <strong>Calibration Integrity:</strong> All thresholds were calibrated strictly on
-                training-derived validation splits. Inference does not modify model weights or
-                threshold settings.
-            </div>
-            """,
+            '<div class="soc-sidebar-note">'
+            "<strong>Calibration Integrity:</strong> All thresholds were calibrated strictly on "
+            "training-derived validation splits. Inference does not modify model weights or "
+            "threshold settings."
+            "</div>",
             unsafe_allow_html=True,
         )
 
