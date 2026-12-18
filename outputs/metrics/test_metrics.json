@@ -1,0 +1,263 @@
+{
+  "evaluation_policy": {
+    "model_retrained": false,
+    "thresholds_modified_on_test": false,
+    "recommended_threshold_name": "f1_optimal"
+  },
+  "duplicate_and_overlap_summary": {
+    "complete_test_rows": 82332,
+    "within_test_duplicate_rows": 28380,
+    "dedup_non_overlap_test_rows": 52829,
+    "total_removed_duplicate_or_overlap_rows": 29503,
+    "removed_normal_rows": 3168,
+    "removed_attack_rows": 26335
+  },
+  "complete_official_test": {
+    "total_records": 82332,
+    "normal_records": 37000,
+    "attack_records": 45332,
+    "roc_auc": 0.9073911973166142,
+    "pr_auc": 0.9290695459017013,
+    "normal_error_stats": {
+      "count": 37000,
+      "mean": 0.0017932684752007793,
+      "std": 0.0029310973634263894,
+      "min": 8.391954877895122e-05,
+      "median": 0.0010128487788330332,
+      "p95": 0.005979946514055164,
+      "p99": 0.014510692246943312,
+      "max": 0.07922179625466909
+    },
+    "attack_error_stats": {
+      "count": 45332,
+      "mean": 0.015233755757074405,
+      "std": 0.01169047767182042,
+      "min": 0.00015950717242928664,
+      "median": 0.015522595535328611,
+      "p95": 0.036166038786396626,
+      "p99": 0.040995665286322945,
+      "max": 0.23611447766325916
+    },
+    "thresholds": {
+      "percentile_95": {
+        "threshold": 0.004027098543874956,
+        "accuracy": 0.8180780255550697,
+        "precision": 0.9157626561472715,
+        "recall": 0.7374261007676697,
+        "f1": 0.8169754142431204,
+        "false_positive_rate": 0.0831081081081081,
+        "false_negative_rate": 0.2625738992323304,
+        "confusion_matrix": {
+          "tn": 33925,
+          "fp": 3075,
+          "fn": 11903,
+          "tp": 33429
+        }
+      },
+      "percentile_99": {
+        "threshold": 0.009475627589838768,
+        "accuracy": 0.7879560802604091,
+        "precision": 0.9747904885194522,
+        "recall": 0.6312097414629843,
+        "f1": 0.7662480250649385,
+        "false_positive_rate": 0.02,
+        "false_negative_rate": 0.3687902585370158,
+        "confusion_matrix": {
+          "tn": 36260,
+          "fp": 740,
+          "fn": 16718,
+          "tp": 28614
+        }
+      },
+      "f1_optimal": {
+        "threshold": 0.001623367678388334,
+        "accuracy": 0.8033085556041394,
+        "precision": 0.792057573570684,
+        "recall": 0.8715918115238683,
+        "f1": 0.8299235422618048,
+        "false_positive_rate": 0.28035135135135136,
+        "false_negative_rate": 0.12840818847613164,
+        "confusion_matrix": {
+          "tn": 26627,
+          "fp": 10373,
+          "fn": 5821,
+          "tp": 39511
+        }
+      }
+    }
+  },
+  "dedup_non_overlapping_test": {
+    "total_records": 52829,
+    "normal_records": 33832,
+    "attack_records": 18997,
+    "roc_auc": 0.8120623002128511,
+    "pr_auc": 0.7231819934019492,
+    "normal_error_stats": {
+      "count": 33832,
+      "mean": 0.0017447506896918585,
+      "std": 0.002830455205755848,
+      "min": 8.391954877895122e-05,
+      "median": 0.0010209677108015298,
+      "p95": 0.005661034608687722,
+      "p99": 0.013120122260140232,
+      "max": 0.07922179625466909
+    },
+    "attack_error_stats": {
+      "count": 18997,
+      "mean": 0.007495694398720034,
+      "std": 0.00944099282707498,
+      "min": 0.00015950717242928664,
+      "median": 0.003589819011581811,
+      "p95": 0.028838133794395242,
+      "p99": 0.03835569391865168,
+      "max": 0.23611447766325916
+    },
+    "thresholds": {
+      "percentile_95": {
+        "threshold": 0.004027098543874956,
+        "accuracy": 0.753714815726211,
+        "precision": 0.7659971560611447,
+        "recall": 0.4537032162973101,
+        "f1": 0.5698700783496975,
+        "false_positive_rate": 0.07782572712225112,
+        "false_negative_rate": 0.5462967837026899,
+        "confusion_matrix": {
+          "tn": 31199,
+          "fp": 2633,
+          "fn": 10378,
+          "tp": 8619
+        }
+      },
+      "percentile_99": {
+        "threshold": 0.009475627589838768,
+        "accuracy": 0.7136042703817979,
+        "precision": 0.8808351388615324,
+        "recall": 0.23540559035637207,
+        "f1": 0.37152114314197887,
+        "false_positive_rate": 0.017882478127216835,
+        "false_negative_rate": 0.7645944096436279,
+        "confusion_matrix": {
+          "tn": 33227,
+          "fp": 605,
+          "fn": 14525,
+          "tp": 4472
+        }
+      },
+      "f1_optimal": {
+        "threshold": 0.001623367678388334,
+        "accuracy": 0.7225198281247043,
+        "precision": 0.5943125489172971,
+        "recall": 0.7194820234773912,
+        "f1": 0.6509346350756042,
+        "false_positive_rate": 0.27577441475526127,
+        "false_negative_rate": 0.28051797652260885,
+        "confusion_matrix": {
+          "tn": 24502,
+          "fp": 9330,
+          "fn": 5329,
+          "tp": 13668
+        }
+      }
+    }
+  },
+  "top_discriminative_features": [
+    {
+      "feature": "ct_dst_sport_ltm",
+      "normal_mean_mse": 0.0015447523047629904,
+      "attack_mean_mse": 0.06918155036433228,
+      "attack_minus_normal": 0.06763679805956929
+    },
+    {
+      "feature": "ct_state_ttl",
+      "normal_mean_mse": 0.0014965645381730553,
+      "attack_mean_mse": 0.045762857576332035,
+      "attack_minus_normal": 0.04426629303815898
+    },
+    {
+      "feature": "sttl",
+      "normal_mean_mse": 0.0009514225383011072,
+      "attack_mean_mse": 0.0373635667320316,
+      "attack_minus_normal": 0.0364121441937305
+    },
+    {
+      "feature": "service",
+      "normal_mean_mse": 0.0004054470548668844,
+      "attack_mean_mse": 0.030367164916870026,
+      "attack_minus_normal": 0.02996171786200314
+    },
+    {
+      "feature": "rate",
+      "normal_mean_mse": 0.0016794685738135908,
+      "attack_mean_mse": 0.02601603804030994,
+      "attack_minus_normal": 0.02433656946649635
+    },
+    {
+      "feature": "proto",
+      "normal_mean_mse": 0.0004182308584533152,
+      "attack_mean_mse": 0.020093617517291305,
+      "attack_minus_normal": 0.01967538665883799
+    },
+    {
+      "feature": "dload",
+      "normal_mean_mse": 0.0008928431368121377,
+      "attack_mean_mse": 0.02051095432553437,
+      "attack_minus_normal": 0.019618111188722233
+    },
+    {
+      "feature": "smean",
+      "normal_mean_mse": 0.00320524682450812,
+      "attack_mean_mse": 0.02062095419481551,
+      "attack_minus_normal": 0.01741570737030739
+    },
+    {
+      "feature": "dttl",
+      "normal_mean_mse": 0.0008816327601699196,
+      "attack_mean_mse": 0.017685140371607403,
+      "attack_minus_normal": 0.016803507611437483
+    },
+    {
+      "feature": "ct_src_dport_ltm",
+      "normal_mean_mse": 0.00432335618889699,
+      "attack_mean_mse": 0.017106617702356313,
+      "attack_minus_normal": 0.012783261513459324
+    },
+    {
+      "feature": "sload",
+      "normal_mean_mse": 0.0008828446604838463,
+      "attack_mean_mse": 0.012264873323068914,
+      "attack_minus_normal": 0.011382028662585069
+    },
+    {
+      "feature": "ct_srv_dst",
+      "normal_mean_mse": 0.008666298226879528,
+      "attack_mean_mse": 0.01969274036992752,
+      "attack_minus_normal": 0.011026442143047991
+    },
+    {
+      "feature": "ct_srv_src",
+      "normal_mean_mse": 0.009311237462091634,
+      "attack_mean_mse": 0.019557367488835138,
+      "attack_minus_normal": 0.010246130026743504
+    },
+    {
+      "feature": "state",
+      "normal_mean_mse": 0.0006222699115827454,
+      "attack_mean_mse": 0.010830574356749369,
+      "attack_minus_normal": 0.010208304445166624
+    },
+    {
+      "feature": "dmean",
+      "normal_mean_mse": 0.0009758982842554679,
+      "attack_mean_mse": 0.010649203625102037,
+      "attack_minus_normal": 0.00967330534084657
+    }
+  ],
+  "artifacts": {
+    "test_metrics_json": "C:\\Users\\Swamy K R\\cyberattack-detection-autoencoder\\outputs\\metrics\\test_metrics.json",
+    "per_attack_metrics_csv": "C:\\Users\\Swamy K R\\cyberattack-detection-autoencoder\\outputs\\metrics\\per_attack_metrics.csv",
+    "roc_curve_png": "C:\\Users\\Swamy K R\\cyberattack-detection-autoencoder\\outputs\\plots\\roc_curve.png",
+    "precision_recall_curve_png": "C:\\Users\\Swamy K R\\cyberattack-detection-autoencoder\\outputs\\plots\\precision_recall_curve.png",
+    "confusion_matrix_png": "C:\\Users\\Swamy K R\\cyberattack-detection-autoencoder\\outputs\\plots\\confusion_matrix.png",
+    "error_distribution_png": "C:\\Users\\Swamy K R\\cyberattack-detection-autoencoder\\outputs\\plots\\error_distribution.png"
+  }
+}

@@ -1,0 +1,690 @@
+/* ==========================================================================
+   Enterprise SOC Dashboard Stylesheet
+   Project: Cyberattack Detection Using Deep Autoencoder (UNSW-NB15)
+   ========================================================================== */
+
+:root {
+    /* Core Surface Palette (Dark Navy & Charcoal) */
+    --soc-bg-primary: #060b14;
+    --soc-bg-secondary: #0b1220;
+    --soc-surface: #0f172a;
+    --soc-surface-elevated: #131f35;
+    --soc-surface-hover: #172540;
+
+    /* Borders & Dividers */
+    --soc-border: #1e2d4a;
+    --soc-border-strong: #2c436b;
+    --soc-border-subtle: rgba(148, 163, 184, 0.14);
+
+    /* Typography */
+    --soc-text-primary: #f1f5f9;
+    --soc-text-secondary: #cbd5e1;
+    --soc-text-muted: #94a3b8;
+    --soc-text-faint: #64748b;
+
+    /* Semantic Accents */
+    --soc-cyan: #38bdf8;
+    --soc-cyan-soft: rgba(56, 189, 248, 0.14);
+    --soc-indigo: #818cf8;
+    --soc-success: #10b981;
+    --soc-success-soft: rgba(16, 185, 129, 0.14);
+    --soc-warning: #f59e0b;
+    --soc-warning-soft: rgba(245, 158, 11, 0.14);
+    --soc-high: #f97316;
+    --soc-high-soft: rgba(249, 115, 22, 0.15);
+    --soc-danger: #ef4444;
+    --soc-danger-soft: rgba(239, 68, 68, 0.15);
+
+    /* Radii & Shadows */
+    --soc-radius-sm: 6px;
+    --soc-radius-md: 10px;
+    --soc-radius-lg: 14px;
+    --soc-shadow-card: 0 4px 18px rgba(2, 6, 23, 0.45);
+    --soc-shadow-banner: 0 10px 30px rgba(2, 6, 23, 0.6);
+
+    /* Font Stacks */
+    --soc-font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    --soc-font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   Global App Shell & Typography
+   -------------------------------------------------------------------------- */
+html, body, [class*="css"] {
+    font-family: var(--soc-font-sans);
+}
+
+.stApp {
+    background: radial-gradient(circle at 12% 0%, #0d1b34 0%, var(--soc-bg-primary) 42%, #050911 100%);
+    color: var(--soc-text-primary);
+}
+
+/* Prevent top banner clipping beneath Streamlit's header bar */
+[data-testid="stHeader"] {
+    background: rgba(6, 11, 20, 0.82);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--soc-border-subtle);
+}
+
+.block-container {
+    padding-top: 3.25rem !important;
+    padding-bottom: 2.5rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    max-width: 1520px;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--soc-text-primary) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+}
+
+p, li, label, .stMarkdown {
+    color: var(--soc-text-secondary);
+}
+
+code {
+    font-family: var(--soc-font-mono) !important;
+    background-color: rgba(56, 189, 248, 0.1) !important;
+    color: #7dd3fc !important;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 4px;
+    padding: 0.1rem 0.35rem !important;
+    font-size: 0.85em !important;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar ("SOC Control Plane")
+   -------------------------------------------------------------------------- */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0a1222 0%, #070d18 100%);
+    border-right: 1px solid var(--soc-border);
+    min-width: 300px;
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    padding-top: 1.2rem;
+}
+
+.soc-sidebar-brand {
+    padding: 0.85rem 0.95rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, rgba(19, 31, 53, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border: 1px solid var(--soc-border-strong);
+    border-radius: var(--soc-radius-md);
+    box-shadow: var(--soc-shadow-card);
+}
+
+.soc-sidebar-brand-kicker {
+    font-family: var(--soc-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--soc-cyan);
+    margin-bottom: 0.25rem;
+}
+
+.soc-sidebar-brand-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--soc-text-primary);
+    line-height: 1.25;
+}
+
+.soc-sidebar-brand-sub {
+    font-size: 0.78rem;
+    color: var(--soc-text-muted);
+    margin-top: 0.25rem;
+}
+
+.soc-sidebar-section-label {
+    font-family: var(--soc-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--soc-text-muted);
+    margin: 0.9rem 0 0.4rem 0;
+}
+
+.soc-threshold-panel {
+    background: var(--soc-surface);
+    border: 1px solid var(--soc-border-strong);
+    border-left: 3px solid var(--soc-cyan);
+    border-radius: var(--soc-radius-md);
+    padding: 0.85rem 0.95rem;
+    margin: 0.85rem 0;
+    box-shadow: var(--soc-shadow-card);
+}
+
+.soc-threshold-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--soc-text-muted);
+    margin-bottom: 0.2rem;
+}
+
+.soc-threshold-value {
+    font-family: var(--soc-font-mono);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--soc-cyan);
+    line-height: 1.2;
+}
+
+.soc-threshold-meta {
+    font-size: 0.76rem;
+    color: var(--soc-text-muted);
+    margin-top: 0.35rem;
+    line-height: 1.4;
+}
+
+.soc-sidebar-note {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--soc-border);
+    border-radius: var(--soc-radius-sm);
+    padding: 0.7rem 0.8rem;
+    font-size: 0.78rem;
+    color: var(--soc-text-muted);
+    line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   Executive SOC Header Banner
+   -------------------------------------------------------------------------- */
+.soc-banner {
+    background: linear-gradient(135deg, #0d1b33 0%, #112344 55%, #0c172c 100%);
+    border: 1px solid var(--soc-border-strong);
+    border-radius: var(--soc-radius-lg);
+    padding: 1.35rem 1.6rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--soc-shadow-banner);
+    position: relative;
+    overflow: hidden;
+}
+
+.soc-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--soc-cyan) 0%, var(--soc-indigo) 55%, var(--soc-success) 100%);
+}
+
+.soc-banner-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+
+.soc-banner-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--soc-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--soc-cyan);
+    margin-bottom: 0.35rem;
+}
+
+.soc-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--soc-success);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+    display: inline-block;
+}
+
+.soc-banner-title {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 0.25rem 0;
+    line-height: 1.2;
+}
+
+.soc-banner-sub {
+    font-size: 0.9rem;
+    color: var(--soc-text-secondary);
+    margin: 0;
+}
+
+.soc-banner-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.soc-pill {
+    font-family: var(--soc-font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid var(--soc-border-strong);
+    background: rgba(6, 11, 20, 0.6);
+    color: var(--soc-text-secondary);
+    white-space: nowrap;
+}
+
+.soc-pill-cyan {
+    border-color: rgba(56, 189, 248, 0.45);
+    background: var(--soc-cyan-soft);
+    color: #bae6fd;
+}
+
+.soc-pill-green {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: var(--soc-success-soft);
+    color: #a7f3d0;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation Tabs (Modern SOC Bar)
+   -------------------------------------------------------------------------- */
+[data-testid="stTabs"] [data-baseweb="tab-list"] {
+    gap: 0.35rem;
+    background-color: var(--soc-bg-secondary);
+    border: 1px solid var(--soc-border);
+    border-radius: var(--soc-radius-md);
+    padding: 0.3rem;
+    margin-bottom: 1.15rem;
+}
+
+[data-testid="stTabs"] [data-baseweb="tab"] {
+    height: auto;
+    padding: 0.52rem 1rem;
+    border-radius: 7px;
+    color: var(--soc-text-muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    background: transparent;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+[data-testid="stTabs"] [data-baseweb="tab"]:hover {
+    color: var(--soc-text-primary);
+    background-color: rgba(56, 189, 248, 0.08);
+}
+
+[data-testid="stTabs"] [aria-selected="true"] {
+    color: #ffffff !important;
+    background-color: rgba(56, 189, 248, 0.16) !important;
+    border: 1px solid rgba(56, 189, 248, 0.38) !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+    background-color: var(--soc-cyan) !important;
+    height: 2px !important;
+}
+
+[data-testid="stTabs"] [data-baseweb="tab-border"] {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Section Headers & Panels
+   -------------------------------------------------------------------------- */
+.soc-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.5rem;
+    padding-bottom: 0.65rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--soc-border);
+}
+
+.soc-section-kicker {
+    font-family: var(--soc-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--soc-cyan);
+    margin-bottom: 0.15rem;
+}
+
+.soc-section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--soc-text-primary);
+    margin: 0;
+}
+
+.soc-section-sub {
+    font-size: 0.88rem;
+    color: var(--soc-text-muted);
+    margin: 0.2rem 0 0 0;
+}
+
+.soc-panel-title {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--soc-text-primary);
+    margin: 0.25rem 0 0.6rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.soc-panel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--soc-cyan);
+    display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   KPI / Metric Cards
+   -------------------------------------------------------------------------- */
+.soc-card {
+    background: linear-gradient(180deg, var(--soc-surface-elevated) 0%, var(--soc-surface) 100%);
+    border: 1px solid var(--soc-border);
+    border-top: 2px solid var(--soc-cyan);
+    border-radius: var(--soc-radius-md);
+    padding: 0.95rem 1.05rem;
+    margin-bottom: 0.85rem;
+    box-shadow: var(--soc-shadow-card);
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.soc-card-info { border-top-color: var(--soc-cyan); }
+.soc-card-indigo { border-top-color: var(--soc-indigo); }
+.soc-card-success { border-top-color: var(--soc-success); }
+.soc-card-warning { border-top-color: var(--soc-warning); }
+.soc-card-danger { border-top-color: var(--soc-danger); }
+.soc-card-neutral { border-top-color: var(--soc-border-strong); }
+
+.soc-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+}
+
+.soc-card-label {
+    font-size: 0.73rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--soc-text-muted);
+}
+
+.soc-card-badge {
+    font-family: var(--soc-font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--soc-text-secondary);
+}
+
+.soc-card-value {
+    font-family: var(--soc-font-mono);
+    font-size: 1.42rem;
+    font-weight: 700;
+    color: var(--soc-text-primary);
+    line-height: 1.2;
+}
+
+.soc-card-info .soc-card-value { color: #7dd3fc; }
+.soc-card-indigo .soc-card-value { color: #c7d2fe; }
+.soc-card-success .soc-card-value { color: #6ee7b7; }
+.soc-card-warning .soc-card-value { color: #fcd34d; }
+.soc-card-danger .soc-card-value { color: #fca5a5; }
+
+.soc-card-sub {
+    font-size: 0.76rem;
+    color: var(--soc-text-muted);
+    margin-top: 0.3rem;
+}
+
+/* --------------------------------------------------------------------------
+   Callouts, Operational Disclaimers & Architecture Flow
+   -------------------------------------------------------------------------- */
+.soc-disclaimer {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.09) 0%, rgba(15, 23, 42, 0.92) 100%);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-left: 4px solid var(--soc-warning);
+    border-radius: var(--soc-radius-md);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.86rem;
+    color: var(--soc-text-secondary);
+    margin: 0.6rem 0 1.2rem 0;
+    line-height: 1.55;
+}
+
+.soc-disclaimer strong {
+    color: #fde68a;
+}
+
+.soc-arch-card {
+    background: var(--soc-surface);
+    border: 1px solid var(--soc-border);
+    border-radius: var(--soc-radius-md);
+    padding: 1rem 1.1rem;
+    box-shadow: var(--soc-shadow-card);
+}
+
+.soc-arch-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+}
+
+.soc-arch-node {
+    font-family: var(--soc-font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.34rem 0.65rem;
+    border-radius: var(--soc-radius-sm);
+    background: var(--soc-surface-elevated);
+    border: 1px solid var(--soc-border-strong);
+    color: var(--soc-text-primary);
+}
+
+.soc-arch-node-bottleneck {
+    background: var(--soc-cyan-soft);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #bae6fd;
+}
+
+.soc-arch-arrow {
+    color: var(--soc-text-faint);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.soc-arch-specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.55rem;
+    margin-top: 0.6rem;
+}
+
+.soc-arch-spec-item {
+    background: rgba(6, 11, 20, 0.55);
+    border: 1px solid var(--soc-border-subtle);
+    border-radius: var(--soc-radius-sm);
+    padding: 0.5rem 0.7rem;
+    font-size: 0.8rem;
+    color: var(--soc-text-secondary);
+}
+
+.soc-arch-spec-label {
+    font-size: 0.69rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--soc-text-muted);
+    display: block;
+    margin-bottom: 0.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   Verdict Banners & Severity Badges
+   -------------------------------------------------------------------------- */
+.soc-verdict {
+    border-radius: var(--soc-radius-md);
+    padding: 1rem 1.2rem;
+    margin: 0.75rem 0 1.1rem 0;
+    box-shadow: var(--soc-shadow-card);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.verdict-normal {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.16) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-left: 4px solid var(--soc-success);
+    color: #d1fae5;
+}
+
+.verdict-elevated {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.16) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-left: 4px solid var(--soc-warning);
+    color: #fef3c7;
+}
+
+.verdict-high {
+    background: linear-gradient(90deg, rgba(249, 115, 22, 0.18) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border: 1px solid rgba(249, 115, 22, 0.5);
+    border-left: 4px solid var(--soc-high);
+    color: #ffedd5;
+}
+
+.verdict-anomaly,
+.verdict-critical {
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.2) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    border-left: 4px solid var(--soc-danger);
+    color: #fee2e2;
+}
+
+.soc-verdict-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.soc-verdict-metrics {
+    font-family: var(--soc-font-mono);
+    font-size: 0.84rem;
+    opacity: 0.92;
+}
+
+.soc-severity-badge {
+    font-family: var(--soc-font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   Framed Plot Containers & Widgets
+   -------------------------------------------------------------------------- */
+.soc-plot-frame {
+    background: var(--soc-surface);
+    border: 1px solid var(--soc-border);
+    border-radius: var(--soc-radius-md);
+    padding: 0.75rem;
+    margin-bottom: 0.85rem;
+    box-shadow: var(--soc-shadow-card);
+}
+
+.soc-plot-caption {
+    font-size: 0.78rem;
+    color: var(--soc-text-muted);
+    margin-top: 0.45rem;
+}
+
+/* File uploader */
+[data-testid="stFileUploader"] section {
+    background-color: var(--soc-surface) !important;
+    border: 1px dashed var(--soc-border-strong) !important;
+    border-radius: var(--soc-radius-md) !important;
+    padding: 0.9rem 1rem !important;
+}
+
+[data-testid="stFileUploader"] section:hover {
+    border-color: var(--soc-cyan) !important;
+    background-color: var(--soc-surface-elevated) !important;
+}
+
+/* Inputs & Selectboxes */
+[data-baseweb="select"] > div {
+    background-color: var(--soc-surface) !important;
+    border-color: var(--soc-border-strong) !important;
+    border-radius: var(--soc-radius-sm) !important;
+    color: var(--soc-text-primary) !important;
+}
+
+/* Buttons & Download Button */
+.stButton > button,
+[data-testid="stDownloadButton"] > button {
+    background: linear-gradient(180deg, #162642 0%, #101c33 100%) !important;
+    color: var(--soc-text-primary) !important;
+    border: 1px solid var(--soc-border-strong) !important;
+    border-radius: var(--soc-radius-sm) !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 1.05rem !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+
+.stButton > button:hover,
+[data-testid="stDownloadButton"] > button:hover {
+    border-color: var(--soc-cyan) !important;
+    color: #ffffff !important;
+    background: linear-gradient(180deg, #1b3154 0%, #132340 100%) !important;
+}
+
+/* Dataframes */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--soc-border);
+    border-radius: var(--soc-radius-md);
+    overflow: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .block-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+    .soc-banner-title {
+        font-size: 1.32rem;
+    }
+    .soc-card-value {
+        font-size: 1.2rem;
+    }
+}
